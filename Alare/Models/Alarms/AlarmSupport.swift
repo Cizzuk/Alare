@@ -180,11 +180,12 @@ final class AlarmSupport: ObservableObject {
 
     // End snooze completely
     func completeWakeupAction() async {
+        let wasSnoozing = register.registereds.nextSnooze != nil
         register.endSnooze()
         await validate()
         SnoozeActivityManager.endAll()
 
-        if wcManager.settings.isEnabled {
+        if wasSnoozing && wcManager.settings.isEnabled {
             await scheduleWakeupCheckSnooze()
         }
     }
