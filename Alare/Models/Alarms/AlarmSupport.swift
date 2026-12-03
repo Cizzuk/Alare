@@ -9,6 +9,7 @@ import ActivityKit
 import AlarmKit
 import Combine
 import UIKit
+import UserNotifications
 import WidgetKit
 
 // Manages user settings and communication with AlarmRegister
@@ -133,6 +134,7 @@ final class AlarmSupport: ObservableObject {
     func killAll() async {
         register.endSnooze()
         register.endWakeupCheckSnooze()
+        await removeWakeupCheckNotifications()
         await validate()
         SnoozeActivityManager.endAll()
     }
@@ -180,12 +182,11 @@ final class AlarmSupport: ObservableObject {
 
     // End snooze completely
     func completeWakeupAction() async {
-        let wasSnoozing = register.registereds.nextSnooze != nil
         register.endSnooze()
         await validate()
         SnoozeActivityManager.endAll()
 
-        if wasSnoozing && wcManager.settings.isEnabled {
+        if wcManager.settings.isEnabled {
             await scheduleWakeupCheckSnooze()
         }
     }
@@ -194,6 +195,8 @@ final class AlarmSupport: ObservableObject {
 
     func scheduleWakeupCheckSnooze() async {
         guard wcManager.settings.isEnabled else { return }
+
+        await removeWakeupCheckNotifications()
 
         let uuid = UUID()
         let interval = TimeInterval((wcManager.settings.startAfter + wcManager.settings.alarmAfter) * 60)
@@ -231,25 +234,32 @@ final class AlarmSupport: ObservableObject {
     func completeWakeupCheck() async {
         register.endWakeupCheckSnooze()
         await validate()
-
-        let notificationCenter = UNUserNotificationCenter.current()
-
-        let pendingRequests = await notificationCenter.pendingNotificationRequests()
-        for request in pendingRequests {
-            if request.content.userInfo["type"] as? String == "wakeup_check" {
-                notificationCenter.removePendingNotificationRequests(withIdentifiers: [request.identifier])
-            }
-        }
-
-        let deliveredNotifications = await notificationCenter.deliveredNotifications()
-        for notification in deliveredNotifications {
-            if notification.request.content.userInfo["type"] as? String == "wakeup_check" {
-                notificationCenter.removeDeliveredNotifications(withIdentifiers: [notification.request.identifier])
-            }
-        }
+        await removeWakeupCheckNotifications()
     }
 
     // MARK: - Private Helpers
+
+    private func removeWakeupCheckNotifications() async {
+        let notificationCenter = UNUserNotificationCenter.current()
+
+        let pendingRequests = await notificationCenter.pendingNotificationRequests()
+        var pendingIdentifiers: [String] = []
+        for request in pendingRequests {
+            if request.content.userInfo["type"] as? String == "wakeup_check" {
+                pendingIdentifiers.append(request.identifier)
+            }
+        }
+        notificationCenter.removePendingNotificationRequests(withIdentifiers: pendingIdentifiers)
+
+        let deliveredNotifications = await notificationCenter.deliveredNotifications()
+        var deliveredIdentifiers: [String] = []
+        for notification in deliveredNotifications {
+            if notification.request.content.userInfo["type"] as? String == "wakeup_check" {
+                deliveredIdentifiers.append(notification.request.identifier)
+            }
+        }
+        notificationCenter.removeDeliveredNotifications(withIdentifiers: deliveredIdentifiers)
+    }
 
     private func createSnoozeInterval() -> TimeInterval {
         let interval: TimeInterval
