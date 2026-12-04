@@ -39,11 +39,6 @@ struct WakeupCheckSettingsView: View {
 
                 Toggle("Wake-up Check", isOn: $manager.settings.isEnabled)
                     .tint(.accent)
-                    .onChange(of: manager.settings.isEnabled) {
-                        if manager.settings.isEnabled {
-                            Task { showNotificationPermissionAlert = await !UserNotificationSupport.requestAuthorization() }
-                        }
-                    }
             } footer: {
                 if showNotificationPermissionAlert {
                     VStack(alignment: .leading, spacing: 5) {

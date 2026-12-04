@@ -686,6 +686,16 @@
         }
       }
     },
+    "Open Alare to start your Wake-up Action." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alareを開いて起床アクションをはじめてください。"
+          }
+        }
+      }
+    },
     "Open Settings..." : {
       "localizations" : {
         "ja" : {
@@ -1118,6 +1128,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "起床アクション"
+          }
+        }
+      }
+    },
+    "Wake-up Action is Available!" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起床アクションが利用できます"
           }
         }
       }

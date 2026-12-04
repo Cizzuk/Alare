@@ -58,4 +58,26 @@ class UserNotificationSupport {
             print("Failed to add notification request: \(error)")
         }
     }
+
+    static func removeNotificationByType(_ type: String) async {
+        let notificationCenter = UNUserNotificationCenter.current()
+
+        let pendingRequests = await notificationCenter.pendingNotificationRequests()
+        var pendingIdentifiers: [String] = []
+        for request in pendingRequests {
+            if request.content.userInfo["type"] as? String == type {
+                pendingIdentifiers.append(request.identifier)
+            }
+        }
+        notificationCenter.removePendingNotificationRequests(withIdentifiers: pendingIdentifiers)
+
+        let deliveredNotifications = await notificationCenter.deliveredNotifications()
+        var deliveredIdentifiers: [String] = []
+        for notification in deliveredNotifications {
+            if notification.request.content.userInfo["type"] as? String == type {
+                deliveredIdentifiers.append(notification.request.identifier)
+            }
+        }
+        notificationCenter.removeDeliveredNotifications(withIdentifiers: deliveredIdentifiers)
+    }
 }
