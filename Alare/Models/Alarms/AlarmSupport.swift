@@ -46,6 +46,8 @@ final class AlarmSupport: ObservableObject {
             register.cancelMainAlarm()
             register.endSnooze()
             register.clearAllAlarmsFromSystem()
+            await UserNotificationSupport.removeNotificationByType("wakeup_action")
+            await UserNotificationSupport.removeNotificationByType("wakeup_check")
             return true
         }
 
@@ -229,8 +231,8 @@ final class AlarmSupport: ObservableObject {
 
     func completeWakeupCheck() async {
         register.endWakeupCheckSnooze()
-        await validate()
         await UserNotificationSupport.removeNotificationByType("wakeup_check")
+        await validate()
     }
 
     // MARK: - Private Helpers
