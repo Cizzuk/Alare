@@ -6,7 +6,6 @@
 //
 
 import Combine
-import UserNotifications
 
 @MainActor
 final class WakeupCheckManager: ObservableObject {
