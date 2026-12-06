@@ -14,20 +14,13 @@ class MainViewModel: ObservableObject {
     @ObservationIgnored private var register = AlarmRegister.shared
     @ObservationIgnored private var support = AlarmSupport.shared
     @ObservationIgnored private var waManager = WakeupActionManager.shared
+    @ObservationIgnored private var draftPushTask: Task<Void, Never>?
 
     @Published var doingWakeupAction: WakeupAction? = nil
     var focusFilterWakeupAction: WakeupAction? = nil
 
     @Published var draft: AlarmSettings = AlarmSupport.shared.alarmSettings {
-        didSet {
-            // Push changes
-            Task {
-                if support.alarmSettings != draft {
-                    await support.push(draft)
-                    syncDraft()
-                }
-            }
-        }
+        didSet { pushDraftIfNeeded() }
     }
 
     @Published var timeSelection: Date = AlarmSupport.makeDateFromTime(
@@ -117,6 +110,26 @@ class MainViewModel: ObservableObject {
             waManager.validate()
             syncDraft()
             syncFocusFilter()
+        }
+    }
+
+    // Auto repush if draft has changed while waiting for the previous push to complete
+    private func pushDraftIfNeeded() {
+        guard draftPushTask == nil, draft != support.alarmSettings else { return }
+
+        draftPushTask = Task {
+            let snapshot = draft
+            await support.push(snapshot)
+
+            draftPushTask = nil
+
+            guard draft == snapshot else {
+                // Push again if draft has changed
+                pushDraftIfNeeded()
+                return
+            }
+
+            syncDraft()
         }
     }
 

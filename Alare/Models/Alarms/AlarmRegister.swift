@@ -43,6 +43,13 @@ final class AlarmRegister: ObservableObject {
         let configuration = AlarmPresets.makeConfiguration(item: item)
 
         try? await scheduleAlarmToSystem(uuid: item.uuid, configuration: configuration)
+
+        // Cancel if item is not the current main alarm
+        guard registereds.mainAlarm?.uuid == item.uuid else {
+            removeAlarm(uuid: item.uuid)
+            return
+        }
+
         print("Main alarm scheduled: \(item.uuid) with schedule: \(item.schedule)")
     }
 
