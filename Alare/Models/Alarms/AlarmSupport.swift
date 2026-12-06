@@ -136,6 +136,7 @@ final class AlarmSupport: ObservableObject {
     func killAll() async {
         register.endSnooze()
         register.endWakeupCheckSnooze()
+        await UserNotificationSupport.removeNotificationByType("wakeup_action")
         await UserNotificationSupport.removeNotificationByType("wakeup_check")
         await validate()
         SnoozeActivityManager.endAll()
@@ -249,7 +250,7 @@ final class AlarmSupport: ObservableObject {
     private func addWakeupCheckNotification() async {
         let content = UNMutableNotificationContent()
         content.title = String(localized: "Wake-up Check is Available!")
-        content.body = String(localized: "Tap to confirm you're awake.")
+        content.body = "Tap to confirm you're awake."
         content.userInfo = ["type": "wakeup_check"]
         content.sound = UNNotificationSound(named: UNNotificationSoundName(rawValue: "Check.caf"))
         content.interruptionLevel = .timeSensitive
