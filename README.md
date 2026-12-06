@@ -23,4 +23,4 @@ Here are the actions available to stop an alarm:
 
 ## License
 
-This application is licensed under the [MIT License](https://github.com/Cizzuk/Alare/blob/main/LICENSE).
+This application is licensed under the [CC0 1.0 Universal](https://github.com/Cizzuk/Alare/blob/main/LICENSE).
