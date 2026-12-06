@@ -493,6 +493,12 @@
         }
       }
     },
+    "Forgejo" : {
+      "shouldTranslate" : false
+    },
+    "GitHub" : {
+      "shouldTranslate" : false
+    },
     "Good Morning" : {
       "localizations" : {
         "ja" : {
