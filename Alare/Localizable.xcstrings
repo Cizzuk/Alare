@@ -307,16 +307,6 @@
         }
       }
     },
-    "Cancel" : {
-      "localizations" : {
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "キャンセル"
-          }
-        }
-      }
-    },
     "Cannot continue the action while the device is open. Please close the device completely." : {
       "localizations" : {
         "ja" : {
@@ -623,9 +613,6 @@
         }
       }
     },
-    "MIT License\n\nCopyright (c) 2026 Cizzuk\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: \n \nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. \n \nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE." : {
-      "shouldTranslate" : false
-    },
     "Next alarm is at %@" : {
       "localizations" : {
         "ja" : {
@@ -692,6 +679,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alareを開いて起床アクションをはじめる"
+          }
+        }
+      }
+    },
+    "Open Alare to start your Wake-up Action." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alareを開いて起床アクションをはじめてください。"
           }
         }
       }
@@ -1026,6 +1023,16 @@
         }
       }
     },
+    "Tap to confirm you're awake." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タップしてチェックを完了してください。"
+          }
+        }
+      }
+    },
     "Test Alarm" : {
       "shouldTranslate" : false
     },
@@ -1132,6 +1139,16 @@
         }
       }
     },
+    "Wake-up Action is Available!" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起床アクションが利用できます"
+          }
+        }
+      }
+    },
     "Wake-up Check" : {
       "localizations" : {
         "ja" : {
@@ -1148,6 +1165,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "起床チェック (ベータ)"
+          }
+        }
+      }
+    },
+    "Wake-up Check is Available!" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起床チェックの時間です！"
           }
         }
       }

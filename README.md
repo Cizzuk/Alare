@@ -6,7 +6,7 @@ Alare's alarm will continue to snooze automatically until you perform a special 
 
 **[Download on the App Store](https://apps.apple.com/app/alare/id6759486773)**
 
-**[AltStore PAL Source](https://i.cizzuk.net/altstore/)**
+**[AltStore PAL Source](https://cizzuk.net/altstore/)**
 
 ## Wake-up Actions
 
@@ -23,4 +23,4 @@ Here are the actions available to stop an alarm:
 
 ## License
 
-This application is licensed under the [MIT License](https://github.com/Cizzuk/Alare/blob/main/LICENSE).
+This application is licensed under the [CC0 1.0 Universal](https://github.com/Cizzuk/Alare/blob/main/LICENSE).
