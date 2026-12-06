@@ -59,6 +59,17 @@ class UserNotificationSupport {
         }
     }
 
+    static func hasNotification(type: String) async -> Bool {
+        let notificationCenter = UNUserNotificationCenter.current()
+        let pendingRequests = await notificationCenter.pendingNotificationRequests()
+        for request in pendingRequests {
+            if request.content.userInfo["type"] as? String == type {
+                return true
+            }
+        }
+        return false
+    }
+
     static func removeNotificationByType(_ type: String) async {
         let notificationCenter = UNUserNotificationCenter.current()
 
