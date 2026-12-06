@@ -61,12 +61,21 @@ class UserNotificationSupport {
 
     static func hasNotification(type: String) async -> Bool {
         let notificationCenter = UNUserNotificationCenter.current()
+
+        let deliveredNotifications = await notificationCenter.deliveredNotifications()
+        for notification in deliveredNotifications {
+            if notification.request.content.userInfo["type"] as? String == type {
+                return true
+            }
+        }
+
         let pendingRequests = await notificationCenter.pendingNotificationRequests()
         for request in pendingRequests {
             if request.content.userInfo["type"] as? String == type {
                 return true
             }
         }
+
         return false
     }
 
