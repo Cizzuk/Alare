@@ -268,5 +268,6 @@ struct MainView: View {
         }
         .onAppear { vm.onAppear() }
         .onChange(of: scenePhase) { vm.onChange(scenePhase: scenePhase) }
+        .requestDeclaredAgeRangeIfNeeded()
     }
 }
