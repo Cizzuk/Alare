@@ -256,7 +256,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "After %lld time, the snooze button will be hidden, and the alarm will continue to ring until you complete the Wake-up Action."
+                  "value" : "After %lld snooze, the snooze button will be hidden, and the alarm will continue to ring until you complete the Wake-up Action."
                 }
               },
               "other" : {
