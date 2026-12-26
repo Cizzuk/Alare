@@ -25,8 +25,16 @@ struct AlarmSettings: AlarmMetadata, Codable {
 
     var isHardMode: Bool = false
 
+    var hardModeAfterSnoozes: Int = 0 {
+        didSet { hardModeAfterSnoozes = hardModeAfterSnoozes.clip(min: 0, max: 10) }
+    }
+
     var snoozeInterval: Int = 9 {
         didSet { snoozeInterval = snoozeInterval.clip(min: 1, max: 30) }
+    }
+
+    func isHardModeActive(at snoozeCount: Int) -> Bool {
+        isHardMode && snoozeCount >= hardModeAfterSnoozes
     }
 }
 

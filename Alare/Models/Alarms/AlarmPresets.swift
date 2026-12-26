@@ -18,7 +18,8 @@ final class AlarmPresets {
         let uuidString = item.uuid.uuidString
         let titleLocalized = item.title
         let alertSound = item.isSnooze ? item.sound.alertSoundSnooze : item.sound.alertSound
-        let isHardMode = AlarmSupport.shared.alarmSettings.isHardMode
+        let snoozeCount = item.isSnooze ? AlarmRegister.shared.registereds.snoozeCount : 0
+        let isHardMode = AlarmSupport.shared.alarmSettings.isHardModeActive(at: snoozeCount)
 
         let content: AlarmPresentation.Alert
         if item.isWakeupCheck {
