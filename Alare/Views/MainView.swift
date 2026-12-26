@@ -19,7 +19,9 @@ struct MainView: View {
 
     @State private var showCustomSoundImporter = false
     @State private var showSnoozeIntervalPicker = false
+    @State private var showHardModeAfterSnoozesPicker = false
     private let snoozeIntervalList = Array(1...30)
+    private let hardModeAfterSnoozesList = Array(0...10)
 
     var body: some View {
         NavigationStack {
@@ -85,7 +87,7 @@ struct MainView: View {
                             .tint(.dropblue)
                             .foregroundStyle(.white)
 
-                            if !vm.draft.isHardMode,
+                            if !vm.draft.isHardModeActive(at: register.registereds.snoozeCount),
                                 case .fixed(let date) = nextSnooze.schedule
                             {
                                 Text("Next alarm is at \(date.formatted(date: .omitted, time: .shortened))")
@@ -163,14 +165,14 @@ struct MainView: View {
                         Text("Snooze Duration")
                         Spacer()
                         Button(action: { withAnimation { showSnoozeIntervalPicker.toggle() } }) {
-                            if vm.draft.isHardMode {
+                            if vm.draft.isHardModeActive(at: 0) {
                                 Text("Disabled")
                             } else {
                                 Text("\(vm.draft.snoozeInterval) min")
                                     .font(.default.monospacedDigit())
                             }
                         }
-                        .disabled(vm.draft.isHardMode)
+                        .disabled(vm.draft.isHardModeActive(at: 0))
                     }
 
                     if showSnoozeIntervalPicker {
@@ -198,11 +200,33 @@ struct MainView: View {
                         .onChange(of: vm.draft.isHardMode) {
                             withAnimation { showSnoozeIntervalPicker = false }
                         }
+
+                    if vm.draft.isHardMode {
+                        HStack {
+                            Text("Snoozes Until Hard Mode")
+                            Spacer()
+                            Button(action: { withAnimation { showHardModeAfterSnoozesPicker.toggle() } }) {
+                                Text("\(vm.draft.hardModeAfterSnoozes) times")
+                            }
+                        }
+                        if showHardModeAfterSnoozesPicker {
+                            Picker("Snoozes Until Hard Mode", selection: $vm.draft.hardModeAfterSnoozes) {
+                                ForEach(hardModeAfterSnoozesList, id: \.self) { count in
+                                    Text("\(count) times").tag(count)
+                                }
+                            }
+                            .pickerStyle(.wheel)
+                        }
+                    }
                 } header: {
                     Text("Options")
                 } footer: {
                     if vm.draft.isHardMode {
-                        Text("While Hard Mode is on, the snooze button will be hidden, and the alarm will continue to ring until you complete the Wake-up Action.")
+                        if vm.draft.hardModeAfterSnoozes == 0 {
+                            Text("While Hard Mode is on, the snooze button will be hidden, and the alarm will continue to ring until you complete the Wake-up Action.")
+                        } else {
+                            Text("After \(vm.draft.hardModeAfterSnoozes) snoozes, the snooze button will be hidden, and the alarm will continue to ring until you complete the Wake-up Action.")
+                        }
                     }
                 }
 
@@ -233,6 +257,7 @@ struct MainView: View {
             .animation(.default, value: register.registereds.wakeupCheckStartTime)
             .animation(.default, value: vm.draft.sound)
             .animation(.default, value: vm.draft.isHardMode)
+            .animation(.default, value: vm.draft.hardModeAfterSnoozes)
             .scrollContentBackground(.hidden)
             .background(NightGradient.ignoresSafeArea())
         }  // NavigationStack
@@ -268,5 +293,6 @@ struct MainView: View {
         }
         .onAppear { vm.onAppear() }
         .onChange(of: scenePhase) { vm.onChange(scenePhase: scenePhase) }
+        .requestDeclaredAgeRangeIfNeeded()
     }
 }

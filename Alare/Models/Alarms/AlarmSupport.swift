@@ -269,7 +269,7 @@ final class AlarmSupport: ObservableObject {
 
     private func createSnoozeInterval() -> TimeInterval {
         let interval: TimeInterval
-        if alarmSettings.isHardMode {
+        if alarmSettings.isHardModeActive(at: register.registereds.snoozeCount) {
             if UIAccessibility.isVoiceOverRunning {
                 interval = Self.hardModeSnoozeIntervalVoiceOver
             } else {

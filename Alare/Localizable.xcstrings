@@ -164,6 +164,40 @@
         }
       }
     },
+    "%lld times" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld time"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "new",
+                  "value" : "%lld times"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld回"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "${toggle} Alare's Alarm" : {
       "localizations" : {
         "ja" : {
@@ -210,6 +244,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "アクション"
+          }
+        }
+      }
+    },
+    "After %lld snoozes, the snooze button will be hidden, and the alarm will continue to ring until you complete the Wake-up Action." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "After %lld snooze, the snooze button will be hidden, and the alarm will continue to ring until you complete the Wake-up Action."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "new",
+                  "value" : "After %lld snoozes, the snooze button will be hidden, and the alarm will continue to ring until you complete the Wake-up Action."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld回スヌーズしたあと、スヌーズボタンが表示されなくなり、起床アクションを完了するまでアラームが鳴り続けるようになります。"
+                }
+              }
+            }
           }
         }
       }
@@ -945,6 +1013,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "スヌーズの間隔"
+          }
+        }
+      }
+    },
+    "Snoozes Until Hard Mode" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ハードモードまでのスヌーズ回数"
           }
         }
       }
